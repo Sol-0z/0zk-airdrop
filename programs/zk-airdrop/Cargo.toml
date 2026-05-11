@@ -1,0 +1,33 @@
+[package]
+name        = "zk-airdrop-program"
+version     = "0.1.0"
+description = "Sol-0z zk-airdrop — Merkle-allowlist ZK-gated SOL airdrop. CPI's halo2-solana-verifier-program (VERIFY_FROM_PDA)."
+edition.workspace      = true
+license.workspace      = true
+rust-version.workspace = true
+
+[lib]
+name = "zk_airdrop_program"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+bpf-entrypoint = []
+
+[dependencies]
+solana-program          = { workspace = true }
+solana-system-interface = { version = "3", features = ["bincode"] }
+
+[dev-dependencies]
+mollusk-svm    = { workspace = true }
+solana-program = { workspace = true }
+# Generate real proofs in-process for the CPI integration test.
+allowlist-merkle-circuit = { path = "../../circuits/allowlist-merkle" }
+# Mollusk-aligned types for the multi-program CPI test.
+solana-account     = "3.4"
+solana-pubkey      = "4"
+solana-instruction = "3"
+# Bridge halo2curves Fr → arkworks Fr for public-input encoding.
+halo2-solana-verifier = { path = "../../../halo2-solana-verifier/crates/verifier", features = ["std", "solana-syscalls"] }
+halo2curves           = "0.6"
+ark-bn254             = { version = "0.5", features = ["std"] }

@@ -1,0 +1,31 @@
+[package]
+name        = "zk-airdrop-cli"
+version     = "0.1.0"
+description = "Sol-0z zk-airdrop CLI — init + claim subcommands for devnet"
+edition.workspace      = true
+license.workspace      = true
+rust-version.workspace = true
+
+[[bin]]
+name = "zk-airdrop-cli"
+path = "src/main.rs"
+
+[dependencies]
+solana-client                    = "3"
+solana-sdk                       = "3"
+solana-commitment-config         = "3"
+solana-compute-budget-interface  = "3"
+solana-program                   = { workspace = true }
+solana-system-interface          = { version = "3", features = ["bincode"] }
+
+sha3                             = "0.10"
+anyhow                           = "1"
+hex                              = { workspace = true, features = ["std"] }
+
+# Circuit: proof generation off-chain.
+allowlist-merkle-circuit = { path = "../../circuits/allowlist-merkle" }
+halo2curves              = "0.6"
+
+# Verifier-side helpers — Fr ↔ BE bytes bridge.
+halo2-solana-verifier = { path = "../../../halo2-solana-verifier/crates/verifier", features = ["std", "solana-syscalls"] }
+ark-bn254             = { version = "0.5", features = ["std"] }
